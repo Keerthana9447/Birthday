@@ -1411,6 +1411,7 @@ body {
 @media (max-width: 600px) {
     .final-scene-card {
         min-height: calc(100vh - 132px);
+        justify-content: flex-start;
     }
 
     .final-horizon-scene {
@@ -1420,6 +1421,19 @@ body {
 
     .final-constellation {
         top: 31vh;
+    }
+
+    /* Push the text block below the moon/image/constellation cluster instead of
+       relying on the desktop flex-end + margin-top:auto bottom-anchoring, which
+       collapses and lets the text float up over the artwork on short viewports. */
+    .final-prose {
+        margin-top: max(300px, 64vh);
+        margin-bottom: 28px;
+        padding: 16px;
+    }
+
+    #sec-9 .restart-btn {
+        margin-bottom: 12px;
     }
 }
 
