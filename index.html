@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#030712" />
+    <title>Under The Same Sky — Happy Birthday Mahesh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Dynamic Starfield Canvas Background -->
+    <canvas id="starfield-canvas"></canvas>
+
+    <!-- Ambient Horizon & Tree Silhouette Overlay -->
+    <div class="sky-horizon-overlay">
+        <div class="milky-way-glow"></div>
+        <div class="silhouette-ground">
+            <svg class="tree-silhouette" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet">
+                <path
+                    d="M195,380 C190,340 185,300 180,260 C170,240 150,220 130,210 C110,200 90,210 70,195 C50,180 60,160 85,165 C110,170 130,185 150,195 C155,180 140,160 120,150 C100,140 80,145 70,130 C60,115 80,105 100,115 C120,125 140,140 160,160 C165,140 150,120 135,100 C120,80 125,65 145,70 C165,75 170,95 175,120 C180,95 175,70 190,50 C205,30 220,40 215,65 C210,90 200,115 195,140 C210,125 225,110 245,105 C265,100 275,115 260,130 C245,145 225,155 205,170 C220,180 240,175 260,180 C280,185 285,205 265,215 C245,225 220,215 195,225 C190,270 200,320 205,380 Z"
+                    fill="#030712" />
+            </svg>
+            <svg class="person-silhouette" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">
+                <path d="M50,40 A8,8 0 1,0 50,24 A8,8 0 1,0 50,40 Z M35,85 C35,70 42,55 50,55 C58,55 65,70 65,85 Z"
+                    fill="#030712" />
+                <circle cx="70" cy="80" r="3" fill="#fef08a" opacity="0.8" class="lantern-glow" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Dev Terminal Button Trigger -->
+    <button class="dev-terminal-btn" id="dev-terminal-trigger" title="Developer Log">&lt;/&gt;</button>
+
+    <!-- Dev Terminal Overlay -->
+    <div class="terminal-modal" id="terminal-modal">
+        <div class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">mahesh_profile.sys</span>
+            <button class="terminal-close" id="terminal-close">&times;</button>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+            <p class="term-line"><span class="term-prompt">$</span> git log --oneline --graph</p>
+            <p class="term-log">* 2026-08 (HEAD) birthday.exe successfully deployed</p>
+            <p class="term-log">* 2025-12 connection.status = "persisted"</p>
+            <p class="term-log">* 2024-06 shared_memories.append("unspoken_understanding")</p>
+            <p class="term-log">* 2023-09 bond_type = "tom_and_jerry"</p>
+            <p class="term-log">* 2022-04 exchange_pens.init()</p>
+            <p class="term-log">* 2021-08 story.initialized()</p>
+            <p class="term-line"><span class="term-prompt">$</span> cat bond_config.json</p>
+            <pre class="term-code">{
+  "person": "Mahesh",
+  "archiver": "Keerthana",
+  "years_known": 6,
+  "status": "still_running",
+  "loyalty": 1.0,
+  "demand_level": 0.0
+}</pre>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main id="app-container">
+
+        <!-- SECTION 1: HERO LANDING -->
+        <section class="section active" id="sec-1" data-index="1">
+            <div class="content-wrapper centered">
+                <div class="moon-container">
+                    <div class="moon"></div>
+                </div>
+                <div class="hero-text-container">
+                    <p class="hero-sub fade-in-1">Hey Mahesh...</p>
+                    <p class="hero-title fade-in-2">I made something for you.</p>
+                </div>
+                <button class="primary-btn pulse-glow" id="btn-enter">
+                    ENTER THE NIGHT &rarr;
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: BIRTHDAY ANNOUNCEMENT -->
+        <section class="section" id="sec-2" data-index="2">
+            <div class="content-wrapper centered">
+                <p class="section-tag">2026 EDITION</p>
+                <h1 class="main-heading">HAPPY BIRTHDAY,<br /><span class="highlight-text">MAHESH</span></h1>
+                <p class="subtitle-text">Tonight, I wanted to give you something a little different.</p>
+                <p class="body-text quiet-text">Take a walk through the night.</p>
+                <button class="secondary-btn" id="btn-sec-2-next">
+                    CONTINUE &rarr;
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: SIX YEARS STAR TIMELINE -->
+        <section class="section" id="sec-3" data-index="3">
+            <div class="content-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">Six Small Chapters</h2>
+                    <p class="section-desc">A quick walk through the years, without trying to explain everything at
+                        once.</p>
+                </div>
+                <div class="star-timeline" id="star-timeline">
+                    <!-- Dynamically populated via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: TOM & JERRY BOND -->
+        <section class="section" id="sec-4" data-index="4">
+            <div class="content-wrapper">
+                <div class="section-header centered">
+                    <h2 class="section-title">Our Tom & Jerry Bond</h2>
+                    <div class="tj-illustration">
+                        <div class="tj-symbol tom-symbol"></div>
+                        <div class="tj-divider"></div>
+                        <div class="tj-symbol jerry-symbol"></div>
+                    </div>
+                    <div class="prose-container">
+                        <p class="prose-line">Some people are calm chapters.</p>
+                        <p class="prose-line">Some people arrive with noise, timing, and confusion.</p>
+                        <p class="prose-line faint">You were never a simple chapter.</p>
+                        <p class="prose-line faint">But simple things are not always the ones we remember.</p>
+                        <p class="prose-line highlight">So this page gets the chaos, the comedy, and the strange little
+                            warmth.</p>
+                    </div>
+                </div>
+
+                <!-- Tom & Jerry Visual Gallery -->
+                <div class="gallery-grid" id="tj-gallery">
+                    <!-- Dynamically populated via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: MEMORY CONSTELLATION -->
+        <section class="section" id="sec-5" data-index="5">
+            <div class="content-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">Constellation Of Little Meanings</h2>
+                    <p class="section-desc">Tap the stars to reveal the feeling each year left behind.</p>
+                </div>
+                <div class="constellation-container">
+                    <canvas id="constellation-canvas"></canvas>
+                    <div class="constellation-hint" id="constellation-hint">Tap a star to reveal its meaning</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: THE THINGS I REMEMBER -->
+        <section class="section" id="sec-6" data-index="6">
+            <div class="content-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">The Things I Remember</h2>
+                    <p class="section-desc">Fragments of time floating in the quiet night.</p>
+                </div>
+                <div class="memory-cards-grid" id="memory-cards-grid">
+                    <!-- Dynamically populated via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 7: QUIET MESSAGE -->
+        <section class="section" id="sec-7" data-index="7">
+            <div class="content-wrapper centered">
+                <div class="quiet-message-card glass-panel">
+                    <div class="quiet-message-header">
+                        <span class="quiet-moon"></span>
+                        <div class="quiet-silhouettes"></div>
+                    </div>
+                    <div class="quiet-letter-body" id="quiet-letter-body">
+                        <!-- Dynamically populated via script JS CONFIG -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 8: MAKE A WISH -->
+        <section class="section" id="sec-8" data-index="8">
+            <div class="content-wrapper centered">
+                <div class="section-header">
+                    <h2 class="section-title">Make A Wish</h2>
+                    <p class="section-desc">I don't want anything from you today. I just wanted to wish you well, genuinely.</p>
+                </div>
+                <div class="wish-container">
+                    <button class="wish-btn pulse-glow" id="wish-trigger-btn">
+                        MAKE A WISH 🌙
+                    </button>
+
+                    <div class="wish-progress-box hidden" id="wish-progress-box">
+                        <p class="wish-status-label" id="wish-status-label">Collecting starlight...</p>
+                        <div class="wish-progress-bar-bg">
+                            <div class="wish-progress-bar-fill" id="wish-bar-fill"></div>
+                        </div>
+                        <p class="wish-percent-text" id="wish-percent">0%</p>
+                    </div>
+
+                    <div class="wish-results-box glass-panel hidden" id="wish-results-box">
+                        <p class="wish-compiled-title">✨ Wish successfully compiled ✨</p>
+                        <ul class="wish-items-list" id="wish-items-list">
+                            <li>Strength for every step</li>
+                            <li>Success that feels earned</li>
+                            <li>Calm days</li>
+                            <li>Happy surprises</li>
+                            <li>Good memories</li>
+                            <li>Smiles that stay</li>
+                        </ul>
+                        <p class="wish-final-tag">WISHING YOU THE BEST, MAHESH</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: FINAL CINEMATIC SCENE -->
+        <section class="section" id="sec-9" data-index="9">
+            <canvas class="final-particle-canvas" id="final-particle-canvas" aria-hidden="true"></canvas>
+            <div class="content-wrapper centered">
+                <div class="final-scene-card">
+                    <div class="final-moon" aria-hidden="true"></div>
+                    <div class="final-horizon-scene" aria-hidden="true">
+                        <div class="final-tree">
+                            <span class="final-tree-trunk"></span>
+                            <span class="final-tree-canopy canopy-one"></span>
+                            <span class="final-tree-canopy canopy-two"></span>
+                            <span class="final-tree-canopy canopy-three"></span>
+                        </div>
+                        <div class="final-silhouette-pair">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN4xmXJki38w0w8e2E7oQ8ZllYO9OmPcQjuh5Tc-MSI2eHqSAmhrbNSRA&s=10" alt="Tom & Jerry Silhouette" class="tj-silhouette-img" />
+                        </div>
+                    </div>
+                    <div class="final-constellation" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="final-prose">
+                        <p class="final-line">"Some bonds don't need a perfect name."</p>
+                        <p class="final-line highlight">"Some just remain."</p>
+                        <h2 class="final-hday">Happy Birthday, Mahesh. 🌙</h2>
+                        <p class="final-signature">— Keerthana</p>
+                    </div>
+                    <button class="secondary-btn restart-btn" id="btn-restart">
+                        START AGAIN ↺
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Reusable Memory Modal Window -->
+    <div class="modal-backdrop hidden" id="memory-modal">
+        <div class="glass-modal">
+            <button class="modal-close-btn" id="modal-close">&times;</button>
+            <span class="modal-badge" id="modal-year">YEAR</span>
+            <h3 class="modal-title" id="modal-title">Memory Title</h3>
+            <div class="modal-body" id="modal-text">Memory content goes here...</div>
+        </div>
+    </div>
+
+    <!-- Global Footer Navigation Controls -->
+    <nav class="global-nav" id="global-nav">
+        <button class="nav-btn" id="nav-prev" title="Previous section">&larr; Prev</button>
+        <div class="nav-indicator" id="nav-indicator">1 / 9</div>
+        <button class="nav-btn" id="nav-next" title="Next section">Next &rarr;</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
